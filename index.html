@@ -64,21 +64,33 @@
 
     <div class="max-w-7xl mx-auto space-y-6">
         
-        <!-- HEADER & EXPORT TOOLBAR -->
-        <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-slate-800/80 pb-5">
-            <div class="space-y-1">
+        <!-- HEADER, SEASON TABS & EXPORT TOOLBAR -->
+        <header class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 border-b border-slate-800/80 pb-5">
+            <div class="space-y-2">
                 <div class="flex items-center gap-3">
                     <span class="relative flex h-3.5 w-3.5">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
                     </span>
                     <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 glow-text-emerald">
-                        BEYBLADE X TEAM TRACKER
+                        YOUNG BLOODS TEAM TRACKER
                     </h1>
                 </div>
-                <p class="text-xs md:text-sm text-slate-400 font-medium">Live Tournament Match Analytics & Deck Optimization</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <p id="seasonSubtitle" class="text-xs md:text-sm text-slate-400 font-medium">PBBL Season 7 • Live Tournament Analytics</p>
+                    <!-- SEASON SWITCHER TABS -->
+                    <div class="inline-flex bg-slate-900/90 p-1 rounded-xl border border-slate-800 no-print">
+                        <button id="tabS7" type="button" class="px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 bg-emerald-600 text-white shadow-md shadow-emerald-500/20">
+                            Season 7
+                        </button>
+                        <button id="tabS8" type="button" class="px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 text-slate-400 hover:text-slate-200">
+                            Season 8
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto no-print">
+
+            <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto no-print">
                 <button id="exportCsvBtn" class="bg-slate-900/90 hover:bg-emerald-950/60 text-emerald-400 border border-emerald-500/30 text-xs font-extrabold px-4 py-2 rounded-xl transition-all duration-300 hover:border-emerald-400 flex items-center gap-2 group">
                     <span class="group-hover:scale-125 transition-transform">📊</span> Export CSV
                 </button>
@@ -86,7 +98,7 @@
                     <span class="group-hover:scale-125 transition-transform">📄</span> Print / PDF
                 </button>
                 <button id="resetDataBtn" class="bg-rose-950/20 hover:bg-rose-900/40 text-rose-400 border border-rose-800/30 text-xs font-extrabold px-4 py-2 rounded-xl transition-all duration-300 hover:border-rose-500 flex items-center gap-2 group">
-                    <span class="group-hover:rotate-180 transition-transform duration-500">🔄</span> Reset Data
+                    <span class="group-hover:rotate-180 transition-transform duration-500">🔄</span> Reset Season
                 </button>
             </div>
         </header>
@@ -115,15 +127,20 @@
             </div>
         </div>
 
-        <!-- AVAILABILITY & INJURY TRACKER -->
+        <!-- AVAILABILITY & ROSTER TRACKER -->
         <div class="glass-card rounded-2xl p-5 border-amber-500/20 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-amber-950/20">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 class="text-base font-extrabold text-amber-400 flex items-center gap-2.5">
-                    <span class="p-1.5 bg-amber-500/10 rounded-lg border border-amber-500/20">🚑</span> Blader Status Tracker
+                    <span class="p-1.5 bg-amber-500/10 rounded-lg border border-amber-500/20">🚑</span> Blader Status & Roster
                 </h2>
-                <span class="text-[10px] font-extrabold uppercase bg-amber-500/10 border border-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full">Active Roster Filter</span>
+                <div class="flex items-center gap-2 no-print">
+                    <button id="quickAddBladerBtn" type="button" class="text-[11px] font-black bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 px-3 py-1 rounded-full transition">
+                        ➕ Add Blader
+                    </button>
+                    <span class="text-[10px] font-extrabold uppercase bg-amber-500/10 border border-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full">Active Roster Filter</span>
+                </div>
             </div>
-            <p class="text-xs text-slate-400 mb-4">Click to toggle player status. Offline bladers are automatically excluded from the lineup simulator.</p>
+            <p class="text-xs text-slate-400 mb-4">Click a blader to toggle availability. Offline bladers are automatically excluded from the lineup simulator.</p>
             <div id="availabilityContainer" class="flex flex-wrap gap-2.5"></div>
         </div>
 
@@ -314,8 +331,8 @@
         <!-- INPUT FORM & BRACKET -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 no-print">
             <div class="lg:col-span-1 glass-card rounded-2xl p-6">
-                <h2 class="text-base font-extrabold mb-4 text-slate-100 flex items-center gap-2">
-                    <span class="text-emerald-400">📝</span> Log Match Record
+                <h2 id="logFormTitle" class="text-base font-extrabold mb-4 text-slate-100 flex items-center gap-2">
+                    <span class="text-emerald-400">📝</span> Log Match Record (S7)
                 </h2>
                 <form id="matchForm" class="space-y-3.5">
                     <div>
@@ -353,9 +370,9 @@
             <!-- BRACKET EMBED -->
             <div class="lg:col-span-2 glass-card rounded-2xl p-6">
                 <h2 class="text-base font-extrabold mb-0.5 text-slate-100">Live Tournament Bracket</h2>
-                <p class="text-xs text-slate-400 mb-4">PBBL S7 Pilipinas Cup B</p>
+                <p id="bracketSubtitle" class="text-xs text-slate-400 mb-4">PBBL S7 Pilipinas Cup B</p>
                 <div class="overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950">
-                    <iframe src="https://challonge.com/PBBLS7PILIPINASCUP_B/module" width="100%" height="320" frameborder="0" scrolling="auto" allowtransparency="true"></iframe>
+                    <iframe id="bracketIframe" src="https://challonge.com/PBBLS7PILIPINASCUP_B/module" width="100%" height="320" frameborder="0" scrolling="auto" allowtransparency="true"></iframe>
                 </div>
             </div>
         </div>
@@ -426,13 +443,11 @@
         const analytics = getAnalytics(app);
         const db = getFirestore(app);
 
-        const matchesCollection = collection(db, "matches");
-
         // App Constants & Default Data
         const posLabels = ["Slot 1 (Lead)", "Slot 2", "Slot 3", "Slot 4", "Slot 5 (Anchor)"];
-        const initialRoster = ["EBaet", "JLanzado", "JLirio", "JBrual", "JRianzares", "MCaibal", "JMinosa", "RSulit", "JCruz"];
+        const baseRoster = ["EBaet", "JLanzado", "JLirio", "JBrual", "JRianzares", "MCaibal", "JMinosa", "RSulit", "JCruz"];
 
-        const initialMatches = [
+        const initialMatchesS7 = [
             { date: "2026-08-30", player: "JLanzado", position: 1, opponent: "HOBBY WORKS CAFE X BNG", result: "Win" },
             { date: "2026-08-30", player: "MCaibal", position: 2, opponent: "HOBBY WORKS CAFE X BNG", result: "Win" },
             { date: "2026-08-30", player: "JRianzares", position: 3, opponent: "HOBBY WORKS CAFE X BNG", result: "Loss" },
@@ -510,54 +525,135 @@
             { date: "2026-09-06", player: "JLanzado", position: 5, opponent: "INVICTUS", result: "Loss" }
         ];
 
-        let teamRoster = JSON.parse(localStorage.getItem('beybladeRoster')) || [...initialRoster];
-        let matchHistory = JSON.parse(localStorage.getItem('beybladeMatchHistory')) || [...initialMatches];
-        let unavailableBladers = JSON.parse(localStorage.getItem('beybladeUnavailable')) || [];
+        // Season 8 Expanded Roster (Hardcoded)
+        const initialRosterS8 = [
+            "MCaibal",
+            "JCruz",
+            "JBrual",
+            "JRianzares",
+            "RSulit",
+            "EBaet",
+            "JLanzado",
+            "JLirio",
+            "JMinosa",
+            "VGZarate",
+            "JYap"
+        ];
+        const initialMatchesS8 = [];
 
+        // Season-isolated state store
+        const seasonState = {
+            S7: {
+                collectionName: "matches",
+                storageKeys: { roster: 'beybladeRoster', matches: 'beybladeMatchHistory', unavailable: 'beybladeUnavailable' },
+                roster: JSON.parse(localStorage.getItem('beybladeRoster')) || [...baseRoster],
+                matches: JSON.parse(localStorage.getItem('beybladeMatchHistory')) || [...initialMatchesS7],
+                unavailable: JSON.parse(localStorage.getItem('beybladeUnavailable')) || [],
+                subtitle: "PBBL Season 7 • Live Tournament Analytics",
+                bracketLabel: "PBBL S7 Pilipinas Cup B",
+                bracketUrl: "https://challonge.com/PBBLS7PILIPINASCUP_B/module",
+                bracketHeight: "320"
+            },
+            S8: {
+                collectionName: "matches_s8",
+                storageKeys: { roster: 'beybladeRoster_s8', matches: 'beybladeMatchHistory_s8', unavailable: 'beybladeUnavailable_s8' },
+                roster: JSON.parse(localStorage.getItem('beybladeRoster_s8')) || [...initialRosterS8],
+                matches: JSON.parse(localStorage.getItem('beybladeMatchHistory_s8')) || [...initialMatchesS8],
+                unavailable: JSON.parse(localStorage.getItem('beybladeUnavailable_s8')) || [],
+                subtitle: "PBBL Season 8 •  Live Tournament Analytics",
+                bracketLabel: "PBBL S8 Pilipinas Cup 2 D",
+                bracketUrl: "https://challonge.com/PBBLS8PILIPINASCUP2_D/module",
+                bracketHeight: "500"
+            }
+        };
+
+        let activeSeason = localStorage.getItem('activeBeybladeSeason') || 'S7';
         let winLossChart, trendChart;
 
-        function saveDataToStorage() {
-            localStorage.setItem('beybladeRoster', JSON.stringify(teamRoster));
-            localStorage.setItem('beybladeMatchHistory', JSON.stringify(matchHistory));
-            localStorage.setItem('beybladeUnavailable', JSON.stringify(unavailableBladers));
+        function getCurrentState() {
+            return seasonState[activeSeason];
         }
 
-        // Live Firestore Sync with Offline Fallback
-        try {
-            const matchesQuery = query(matchesCollection);
-            onSnapshot(matchesQuery, (snapshot) => {
-                if (!snapshot.empty) {
-                    matchHistory = [];
-                    snapshot.forEach((docSnap) => {
-                        const data = docSnap.data();
-                        matchHistory.push({
-                            id: docSnap.id,
-                            ...data
+        function saveDataToStorage(seasonKey = activeSeason) {
+            const st = seasonState[seasonKey];
+            localStorage.setItem(st.storageKeys.roster, JSON.stringify(st.roster));
+            localStorage.setItem(st.storageKeys.matches, JSON.stringify(st.matches));
+            localStorage.setItem(st.storageKeys.unavailable, JSON.stringify(st.unavailable));
+        }
+
+        // Attach Live Firestore Listeners for both Season 7 and Season 8
+        ['S7', 'S8'].forEach((seasonKey) => {
+            const st = seasonState[seasonKey];
+            try {
+                const q = query(collection(db, st.collectionName));
+                onSnapshot(q, (snapshot) => {
+                    if (!snapshot.empty) {
+                        st.matches = [];
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            st.matches.push({ id: docSnap.id, ...data });
+                            if (data.player && !st.roster.includes(data.player)) {
+                                st.roster.push(data.player);
+                            }
                         });
-                        if (data.player && !teamRoster.includes(data.player)) {
-                            teamRoster.push(data.player);
-                        }
-                    });
+                        saveDataToStorage(seasonKey);
+                    }
+                    if (activeSeason === seasonKey) {
+                        updateBladerDropdowns();
+                        renderDashboard();
+                    }
+                }, (error) => {
+                    console.warn(`Firestore offline for ${seasonKey}. Running locally.`, error);
+                });
+            } catch (err) {
+                console.warn(`Using offline local data mode for ${seasonKey}.`, err);
+            }
+        });
+
+        function switchSeason(seasonKey) {
+            activeSeason = seasonKey;
+            localStorage.setItem('activeBeybladeSeason', seasonKey);
+            const st = getCurrentState();
+
+            // Update Tab UI
+            const tabS7 = document.getElementById('tabS7');
+            const tabS8 = document.getElementById('tabS8');
+            if (seasonKey === 'S7') {
+                tabS7.className = "px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 bg-emerald-600 text-white shadow-md shadow-emerald-500/20";
+                tabS8.className = "px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 text-slate-400 hover:text-slate-200";
+            } else {
+                tabS8.className = "px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-500/20";
+                tabS7.className = "px-3.5 py-1 rounded-lg text-xs font-black transition-all duration-200 text-slate-400 hover:text-slate-200";
+            }
+
+            // Update Season Labels, Form Headers & Challonge Bracket
+            document.getElementById('seasonSubtitle').innerText = st.subtitle;
+            document.getElementById('logFormTitle').innerHTML = `<span class="text-emerald-400">📝</span> Log Match Record (${seasonKey})`;
+            document.getElementById('bracketSubtitle').innerText = st.bracketLabel;
+            
+            const bracketIframe = document.getElementById('bracketIframe');
+            if (bracketIframe) {
+                if (bracketIframe.src !== st.bracketUrl) {
+                    bracketIframe.src = st.bracketUrl;
                 }
-                updateBladerDropdowns();
-                renderDashboard();
-            }, (error) => {
-                console.warn("Firestore offline or disabled. Running locally.", error);
-                updateBladerDropdowns();
-                renderDashboard();
-            });
-        } catch (err) {
-            console.warn("Using offline local data mode.", err);
+                bracketIframe.height = st.bracketHeight;
+            }
+
+            document.getElementById('lineupEvaluationOutput').classList.add('hidden');
+
+            updateBladerDropdowns();
+            renderDashboard();
         }
 
         // Calculation Helpers
         function getBladerPositionMatrix() {
+            const st = getCurrentState();
             let matrix = {};
-            teamRoster.forEach(name => {
+            st.roster.forEach(name => {
                 matrix[name] = { 1: { wins: 0, total: 0 }, 2: { wins: 0, total: 0 }, 3: { wins: 0, total: 0 }, 4: { wins: 0, total: 0 }, 5: { wins: 0, total: 0 } };
             });
 
-            matchHistory.forEach(log => {
+            st.matches.forEach(log => {
                 const name = log.player;
                 const pos = Number(log.position);
                 if (!matrix[name]) {
@@ -572,6 +668,7 @@
         }
 
         function getOptimalLineup(matrix, filterAvailable = true) {
+            const st = getCurrentState();
             let lineup = {};
             for (let pos = 1; pos <= 5; pos++) {
                 let bestBlader = null;
@@ -579,7 +676,7 @@
                 let maxWins = -1;
 
                 Object.keys(matrix).forEach(blader => {
-                    if (filterAvailable && unavailableBladers.includes(blader)) return;
+                    if (filterAvailable && st.unavailable.includes(blader)) return;
                     const stats = matrix[blader][pos];
                     if (stats && stats.total > 0) {
                         const rate = stats.wins / stats.total;
@@ -601,22 +698,24 @@
         }
 
         function calculateStreak() {
-            if (matchHistory.length === 0) return "N/A";
-            const lastResult = matchHistory[matchHistory.length - 1].result;
+            const matches = getCurrentState().matches;
+            if (matches.length === 0) return "N/A";
+            const lastResult = matches[matches.length - 1].result;
             let count = 0;
-            for (let i = matchHistory.length - 1; i >= 0; i--) {
-                if (matchHistory[i].result === lastResult) count++;
+            for (let i = matches.length - 1; i >= 0; i--) {
+                if (matches[i].result === lastResult) count++;
                 else break;
             }
             return `${count}${lastResult === "Win" ? "W Streak" : "L Streak"}`;
         }
 
         async function deleteMatch(indexOrId) {
+            const st = getCurrentState();
             if (confirm("Delete this match log entry?")) {
                 if (typeof indexOrId === 'string') {
-                    try { await deleteDoc(doc(db, "matches", indexOrId)); } catch (e) { console.error(e); }
+                    try { await deleteDoc(doc(db, st.collectionName, indexOrId)); } catch (e) { console.error(e); }
                 } else {
-                    matchHistory.splice(indexOrId, 1);
+                    st.matches.splice(indexOrId, 1);
                     saveDataToStorage();
                     renderDashboard();
                 }
@@ -626,11 +725,12 @@
 
         // UI Renderers
         function renderAvailabilityTracker() {
+            const st = getCurrentState();
             const container = document.getElementById('availabilityContainer');
             if (!container) return;
             container.innerHTML = '';
-            teamRoster.sort().forEach(blader => {
-                const isUnavailable = unavailableBladers.includes(blader);
+            [...st.roster].sort().forEach(blader => {
+                const isUnavailable = st.unavailable.includes(blader);
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-black border transition-all duration-300 flex items-center gap-2 ${
@@ -641,9 +741,9 @@
                 btn.innerHTML = `<span>${isUnavailable ? '❌' : '✅'}</span> ${blader}`;
                 btn.onclick = () => {
                     if (isUnavailable) {
-                        unavailableBladers = unavailableBladers.filter(b => b !== blader);
+                        st.unavailable = st.unavailable.filter(b => b !== blader);
                     } else {
-                        unavailableBladers.push(blader);
+                        st.unavailable.push(blader);
                     }
                     saveDataToStorage();
                     renderDashboard();
@@ -653,6 +753,7 @@
         }
 
         function renderTrendChart() {
+            const st = getCurrentState();
             const chartElem = document.getElementById('trendChart');
             if (!chartElem) return;
             const ctx = chartElem.getContext('2d');
@@ -661,7 +762,7 @@
             const teamMatchesMap = {};
             const matchOrder = [];
 
-            matchHistory.forEach(log => {
+            st.matches.forEach(log => {
                 if (!teamMatchesMap[log.opponent]) {
                     teamMatchesMap[log.opponent] = { wins: 0, total: 0 };
                     matchOrder.push(log.opponent);
@@ -691,20 +792,25 @@
                     datasets: [{
                         label: 'Match Win Rate (%)',
                         data: winPercentages,
-                        borderColor: '#10b981',
+                        borderColor: activeSeason === 'S8' ? '#818cf8' : '#10b981',
                         borderWidth: 3,
                         backgroundColor: (context) => {
                             const ctx = context.chart.ctx;
                             const gradient = ctx.createLinearGradient(0, 0, 0, 300);
-                            gradient.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
-                            gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+                            if (activeSeason === 'S8') {
+                                gradient.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
+                                gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+                            } else {
+                                gradient.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+                                gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+                            }
                             return gradient;
                         },
                         fill: true,
                         tension: 0.4,
                         pointRadius: 6,
                         pointHoverRadius: 9,
-                        pointBackgroundColor: '#10b981',
+                        pointBackgroundColor: activeSeason === 'S8' ? '#818cf8' : '#10b981',
                         pointBorderColor: '#030712',
                         pointBorderWidth: 2
                     }]
@@ -745,7 +851,7 @@
 
             matrixBody.innerHTML = '';
 
-            Object.keys(matrix).forEach(blader => {
+            Object.keys(matrix).sort().forEach(blader => {
                 let rowHtml = `<tr class="hover:bg-slate-800/40 transition-colors">
                     <td class="py-3 px-4 font-black text-slate-100">${blader}</td>`;
 
@@ -805,6 +911,7 @@
         }
 
         function renderFilteredMatches() {
+            const st = getCurrentState();
             const searchElem = document.getElementById('filterSearch');
             if (!searchElem) return;
             const search = searchElem.value.toLowerCase();
@@ -814,7 +921,7 @@
             const matchLogBody = document.getElementById('matchLogBody');
             matchLogBody.innerHTML = '';
 
-            const indexedMatches = matchHistory.map((item, index) => ({ ...item, originalIndex: index }));
+            const indexedMatches = st.matches.map((item, index) => ({ ...item, originalIndex: index }));
 
             const filtered = indexedMatches.filter(log => {
                 const matchesSearch = log.player.toLowerCase().includes(search) || log.opponent.toLowerCase().includes(search);
@@ -822,6 +929,11 @@
                 const matchesSlot = slotFilter === 'ALL' || log.position.toString() === slotFilter;
                 return matchesSearch && matchesResult && matchesSlot;
             });
+
+            if (filtered.length === 0) {
+                matchLogBody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500 font-bold">No match logs recorded for ${activeSeason} yet.</td></tr>`;
+                return;
+            }
 
             [...filtered].reverse().forEach(log => {
                 const badgeClass = log.result === 'Win' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 glow-text-emerald' : 'bg-rose-500/10 text-rose-400 border-rose-500/30';
@@ -845,6 +957,7 @@
         }
 
         function openBladerModal(bladerName) {
+            const st = getCurrentState();
             const matrix = getBladerPositionMatrix();
             const stats = matrix[bladerName];
             let totalWins = 0, totalMatches = 0;
@@ -857,9 +970,9 @@
             }
 
             const winRate = totalMatches > 0 ? ((totalWins / totalMatches) * 100).toFixed(1) : "0.0";
-            const isInjured = unavailableBladers.includes(bladerName);
+            const isInjured = st.unavailable.includes(bladerName);
 
-            document.getElementById('modalBladerName').innerText = bladerName;
+            document.getElementById('modalBladerName').innerText = `${bladerName} (${activeSeason})`;
             document.getElementById('modalInitials').innerText = bladerName.substring(0,2).toUpperCase();
             document.getElementById('modalStatus').innerText = isInjured ? "Status: Offline / Unavailable" : "Status: Active Roster";
             document.getElementById('modalTotalMatches').innerText = totalMatches;
@@ -887,12 +1000,17 @@
         window.openBladerModal = openBladerModal;
 
         function renderDashboard() {
+            const st = getCurrentState();
             renderAvailabilityTracker();
 
             const rosterMap = {};
+            st.roster.forEach(name => {
+                rosterMap[name] = { name, matches: 0, wins: 0, losses: 0 };
+            });
+
             let totalWinsCount = 0;
 
-            matchHistory.forEach(log => {
+            st.matches.forEach(log => {
                 if (!rosterMap[log.player]) rosterMap[log.player] = { name: log.player, matches: 0, wins: 0, losses: 0 };
                 rosterMap[log.player].matches++;
                 if (log.result === "Win") {
@@ -907,11 +1025,15 @@
             const leaderboardBody = document.getElementById('leaderboardBody');
             if (leaderboardBody) {
                 leaderboardBody.innerHTML = '';
-                const sortedRoster = Object.values(rosterMap).sort((a, b) => (b.wins / b.matches) - (a.wins / a.matches));
+                const sortedRoster = Object.values(rosterMap).sort((a, b) => {
+                    const rateA = a.matches ? (a.wins / a.matches) : -1;
+                    const rateB = b.matches ? (b.wins / b.matches) : -1;
+                    return rateB - rateA;
+                });
 
                 sortedRoster.forEach(player => {
-                    const isInjured = unavailableBladers.includes(player.name);
-                    const winRate = ((player.wins / player.matches) * 100).toFixed(1);
+                    const isInjured = st.unavailable.includes(player.name);
+                    const winRate = player.matches > 0 ? ((player.wins / player.matches) * 100).toFixed(1) : '0.0';
 
                     leaderboardBody.innerHTML += `
                         <tr onclick="openBladerModal('${player.name}')" class="hover:bg-slate-800/50 cursor-pointer transition ${isInjured ? 'opacity-40' : ''}">
@@ -927,7 +1049,7 @@
                 });
             }
 
-            const totalMatches = matchHistory.length;
+            const totalMatches = st.matches.length;
             if (document.getElementById('totalMatches')) {
                 document.getElementById('totalMatches').innerText = totalMatches;
                 document.getElementById('teamWinRate').innerText = totalMatches ? `${((totalWinsCount / totalMatches) * 100).toFixed(1)}%` : '0%';
@@ -950,7 +1072,7 @@
                         </div>` : `
                         <div class="bg-slate-950/50 border border-slate-800 p-3.5 rounded-xl text-center">
                             <p class="text-[10px] font-black text-slate-500 uppercase tracking-wider">${posLabels[p-1]}</p>
-                            <p class="text-xs text-slate-600 mt-2 font-bold">No Active Blader</p>
+                            <p class="text-xs text-slate-600 mt-2 font-bold">No Slot Data</p>
                         </div>`;
                 }
             }
@@ -1045,10 +1167,11 @@
         }
 
         function updateBladerDropdowns() {
+            const st = getCurrentState();
             const playerSelect = document.getElementById('playerSelect');
             if (!playerSelect) return;
             playerSelect.innerHTML = '';
-            teamRoster.sort().forEach(name => {
+            [...st.roster].sort().forEach(name => {
                 playerSelect.innerHTML += `<option value="${name}">${name}</option>`;
             });
             playerSelect.innerHTML += `<option value="__NEW__">➕ Add New Blader...</option>`;
@@ -1056,29 +1179,50 @@
             for (let i = 1; i <= 5; i++) {
                 const select = document.getElementById(`lineupSlot${i}`);
                 if (select) {
+                    const prevVal = select.value;
                     select.innerHTML = '<option value="">-- Select Blader --</option>';
-                    teamRoster.sort().forEach(name => {
-                        const isInjured = unavailableBladers.includes(name);
+                    [...st.roster].sort().forEach(name => {
+                        const isInjured = st.unavailable.includes(name);
                         select.innerHTML += `<option value="${name}">${name} ${isInjured ? '(Offline)' : ''}</option>`;
                     });
+                    if (st.roster.includes(prevVal)) select.value = prevVal;
                 }
             }
         }
 
         // Initialize DOM Event Listeners after document loads safely
         document.addEventListener('DOMContentLoaded', () => {
-            updateBladerDropdowns();
-            renderDashboard();
+            switchSeason(activeSeason);
+
+            document.getElementById('tabS7')?.addEventListener('click', () => switchSeason('S7'));
+            document.getElementById('tabS8')?.addEventListener('click', () => switchSeason('S8'));
+
+            document.getElementById('quickAddBladerBtn')?.addEventListener('click', () => {
+                const st = getCurrentState();
+                const name = prompt(`Enter new blader name to add to ${activeSeason} roster:`);
+                if (name && name.trim()) {
+                    const cleanName = name.trim();
+                    if (!st.roster.includes(cleanName)) {
+                        st.roster.push(cleanName);
+                        saveDataToStorage();
+                        updateBladerDropdowns();
+                        renderDashboard();
+                    } else {
+                        alert(`${cleanName} is already on the ${activeSeason} roster.`);
+                    }
+                }
+            });
 
             document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
-                let csvContent = "data:text/csv;charset=utf-8,Slot,Blader,Opponent,Result\n";
-                matchHistory.forEach(row => {
-                    csvContent += `${row.position},"${row.player}","${row.opponent}",${row.result}\n`;
+                const st = getCurrentState();
+                let csvContent = "data:text/csv;charset=utf-8,Season,Slot,Blader,Opponent,Result\n";
+                st.matches.forEach(row => {
+                    csvContent += `${activeSeason},${row.position},"${row.player}","${row.opponent}",${row.result}\n`;
                 });
                 const encodedUri = encodeURI(csvContent);
                 const link = document.createElement("a");
                 link.setAttribute("href", encodedUri);
-                link.setAttribute("download", `beyblade_matches_${new Date().toISOString().slice(0, 10)}.csv`);
+                link.setAttribute("download", `beyblade_${activeSeason}_matches_${new Date().toISOString().slice(0, 10)}.csv`);
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
@@ -1113,12 +1257,16 @@
 
             document.getElementById('matchForm')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const st = getCurrentState();
                 const playerSelect = document.getElementById('playerSelect');
                 const newPlayerInput = document.getElementById('newPlayerInput');
                 let player = playerSelect.value === '__NEW__' ? newPlayerInput.value.trim() : playerSelect.value;
 
                 if (!player) return;
-                if (!teamRoster.includes(player)) teamRoster.push(player);
+                if (!st.roster.includes(player)) {
+                    st.roster.push(player);
+                    saveDataToStorage();
+                }
 
                 const newMatch = {
                     date: new Date().toISOString().slice(0, 10),
@@ -1129,10 +1277,10 @@
                 };
 
                 try {
-                    await addDoc(matchesCollection, newMatch);
+                    await addDoc(collection(db, st.collectionName), newMatch);
                 } catch (err) {
                     console.warn("Could not save to Cloud Firestore, storing locally.", err);
-                    matchHistory.push(newMatch);
+                    st.matches.push(newMatch);
                     saveDataToStorage();
                 }
 
@@ -1145,10 +1293,16 @@
             });
 
             document.getElementById('resetDataBtn')?.addEventListener('click', () => {
-                if (confirm("Reset application data to defaults?")) {
-                    teamRoster = [...initialRoster];
-                    matchHistory = [...initialMatches];
-                    unavailableBladers = [];
+                const st = getCurrentState();
+                if (confirm(`Reset ${activeSeason} data to defaults?`)) {
+                    if (activeSeason === 'S7') {
+                        st.roster = [...baseRoster];
+                        st.matches = [...initialMatchesS7];
+                    } else {
+                        st.roster = [...initialRosterS8];
+                        st.matches = [...initialMatchesS8];
+                    }
+                    st.unavailable = [];
                     saveDataToStorage();
                     updateBladerDropdowns();
                     renderDashboard();
