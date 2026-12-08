@@ -73,7 +73,7 @@
                       <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
                     </span>
                     <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 glow-text-emerald">
-                        YOUNG BLOODS TEAM TRACKER
+                        BEYBLADE X TEAM TRACKER
                     </h1>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -352,7 +352,11 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-400 mb-1">Opponent Team</label>
-                        <input id="opponentInput" type="text" placeholder="e.g. Garuda Phoenix" required class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                        <!-- Season 7 Text Input -->
+                        <input id="opponentInputS7" type="text" placeholder="e.g. Garuda Phoenix" required class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition">
+                        <!-- Season 8 Dropdown + Custom Fallback -->
+                        <select id="opponentSelectS8" class="hidden w-full bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition"></select>
+                        <input id="newOpponentInputS8" type="text" placeholder="Enter custom opponent team" class="hidden mt-2 w-full bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-400 mb-1">Result</label>
@@ -446,6 +450,39 @@
         // App Constants & Default Data
         const posLabels = ["Slot 1 (Lead)", "Slot 2", "Slot 3", "Slot 4", "Slot 5 (Anchor)"];
         const baseRoster = ["EBaet", "JLanzado", "JLirio", "JBrual", "JRianzares", "MCaibal", "JMinosa", "RSulit", "JCruz"];
+
+        // Season 8 Participant Opponents List
+        const opponentTeamsListS8 = [
+            "Code Unknown Iris",
+            "Spin Stars Genesis",
+            "Tropang Trumpo",
+            "NBM Blazing Monarchs",
+            "OZH Raging Gorillaz",
+            "1740 Bladers",
+            "FELCA Lycan Ypsilon (FLY)",
+            "King’s Brigade",
+            "TOMII'S GLORIOUS RADIANCE",
+            "Raikosha",
+            "ExU Revolution",
+            "Nsquared VT Bladers",
+            "River Torrent",
+            "SSS.Hellhounds",
+            "UPS Rankers",
+            "Head Spinner - Astral Zodiacs",
+            "SUNACCHI NIDAI",
+            "Paco Bladers",
+            "FLORIDABLADERS WHITE KNIGHTS",
+            "SCDG.T1",
+            "AquOne Junior Bladers PH.",
+            "PHOENIX CRUZADERS",
+            "TOMII’S MYTHICAL ORDER",
+            "Upkeep Longhorns",
+            "Voodoo Bois",
+            "INCOGNITO",
+            "River Riptide",
+            "Kyusi Hatakeros",
+            "GUM"
+        ];
 
         const initialMatchesS7 = [
             { date: "2026-08-30", player: "JLanzado", position: 1, opponent: "HOBBY WORKS CAFE X BNG", result: "Win" },
@@ -560,7 +597,7 @@
                 roster: JSON.parse(localStorage.getItem('beybladeRoster_s8')) || [...initialRosterS8],
                 matches: JSON.parse(localStorage.getItem('beybladeMatchHistory_s8')) || [...initialMatchesS8],
                 unavailable: JSON.parse(localStorage.getItem('beybladeUnavailable_s8')) || [],
-                subtitle: "PBBL Season 8 •  Live Tournament Analytics",
+                subtitle: "PBBL Season 8 • Expanded Roster & Analytics",
                 bracketLabel: "PBBL S8 Pilipinas Cup 2 D",
                 bracketUrl: "https://challonge.com/PBBLS8PILIPINASCUP2_D/module",
                 bracketHeight: "500"
@@ -600,6 +637,7 @@
                     }
                     if (activeSeason === seasonKey) {
                         updateBladerDropdowns();
+                        updateOpponentFieldForSeason();
                         renderDashboard();
                     }
                 }, (error) => {
@@ -642,6 +680,7 @@
             document.getElementById('lineupEvaluationOutput').classList.add('hidden');
 
             updateBladerDropdowns();
+            updateOpponentFieldForSeason();
             renderDashboard();
         }
 
@@ -1190,6 +1229,57 @@
             }
         }
 
+        function updateOpponentFieldForSeason() {
+            const opponentInputS7 = document.getElementById('opponentInputS7');
+            const opponentSelectS8 = document.getElementById('opponentSelectS8');
+            const newOpponentInputS8 = document.getElementById('newOpponentInputS8');
+            if (!opponentInputS7 || !opponentSelectS8) return;
+
+            if (activeSeason === 'S8') {
+                opponentInputS7.classList.add('hidden');
+                opponentInputS7.required = false;
+
+                opponentSelectS8.classList.remove('hidden');
+                opponentSelectS8.required = true;
+
+                const prevVal = opponentSelectS8.value;
+                opponentSelectS8.innerHTML = '<option value="" disabled selected>-- Select S8 Opponent Team --</option>';
+
+                [...opponentTeamsListS8].sort((a, b) => a.localeCompare(b)).forEach(team => {
+                    const opt = document.createElement('option');
+                    opt.value = team;
+                    opt.textContent = team;
+                    opponentSelectS8.appendChild(opt);
+                });
+
+                const customOpt = document.createElement('option');
+                customOpt.value = '__NEW__';
+                customOpt.textContent = '➕ Custom / Other Team...';
+                opponentSelectS8.appendChild(customOpt);
+
+                if (prevVal && (opponentTeamsListS8.includes(prevVal) || prevVal === '__NEW__')) {
+                    opponentSelectS8.value = prevVal;
+                }
+
+                if (opponentSelectS8.value === '__NEW__') {
+                    newOpponentInputS8.classList.remove('hidden');
+                    newOpponentInputS8.required = true;
+                } else {
+                    newOpponentInputS8.classList.add('hidden');
+                    newOpponentInputS8.required = false;
+                }
+            } else {
+                // Season 7 uses standard text input
+                opponentSelectS8.classList.add('hidden');
+                opponentSelectS8.required = false;
+                newOpponentInputS8.classList.add('hidden');
+                newOpponentInputS8.required = false;
+
+                opponentInputS7.classList.remove('hidden');
+                opponentInputS7.required = true;
+            }
+        }
+
         // Initialize DOM Event Listeners after document loads safely
         document.addEventListener('DOMContentLoaded', () => {
             switchSeason(activeSeason);
@@ -1255,6 +1345,17 @@
                 }
             });
 
+            document.getElementById('opponentSelectS8')?.addEventListener('change', (e) => {
+                const newOpponentInputS8 = document.getElementById('newOpponentInputS8');
+                if (e.target.value === '__NEW__') {
+                    newOpponentInputS8.classList.remove('hidden');
+                    newOpponentInputS8.required = true;
+                } else {
+                    newOpponentInputS8.classList.add('hidden');
+                    newOpponentInputS8.required = false;
+                }
+            });
+
             document.getElementById('matchForm')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const st = getCurrentState();
@@ -1262,7 +1363,16 @@
                 const newPlayerInput = document.getElementById('newPlayerInput');
                 let player = playerSelect.value === '__NEW__' ? newPlayerInput.value.trim() : playerSelect.value;
 
-                if (!player) return;
+                let opponent = '';
+                if (activeSeason === 'S8') {
+                    const opponentSelectS8 = document.getElementById('opponentSelectS8');
+                    const newOpponentInputS8 = document.getElementById('newOpponentInputS8');
+                    opponent = opponentSelectS8.value === '__NEW__' ? newOpponentInputS8.value.trim() : opponentSelectS8.value;
+                } else {
+                    opponent = document.getElementById('opponentInputS7').value.trim();
+                }
+
+                if (!player || !opponent) return;
                 if (!st.roster.includes(player)) {
                     st.roster.push(player);
                     saveDataToStorage();
@@ -1272,7 +1382,7 @@
                     date: new Date().toISOString().slice(0, 10),
                     player: player,
                     position: Number(document.getElementById('positionInput').value),
-                    opponent: document.getElementById('opponentInput').value.trim(),
+                    opponent: opponent,
                     result: document.getElementById('resultInput').value
                 };
 
@@ -1287,9 +1397,22 @@
                 updateBladerDropdowns();
                 renderDashboard();
 
-                document.getElementById('opponentInput').value = '';
+                if (activeSeason === 'S8') {
+                    const opponentSelectS8 = document.getElementById('opponentSelectS8');
+                    const newOpponentInputS8 = document.getElementById('newOpponentInputS8');
+                    if (opponentSelectS8.value === '__NEW__') {
+                        newOpponentInputS8.value = '';
+                        newOpponentInputS8.classList.add('hidden');
+                        newOpponentInputS8.required = false;
+                        opponentSelectS8.value = '';
+                    }
+                } else {
+                    document.getElementById('opponentInputS7').value = '';
+                }
+
                 newPlayerInput.value = '';
                 newPlayerInput.classList.add('hidden');
+                newPlayerInput.required = false;
             });
 
             document.getElementById('resetDataBtn')?.addEventListener('click', () => {
@@ -1315,3 +1438,4 @@
         });
     </script>
 </body>
+</html>
